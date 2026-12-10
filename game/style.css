@@ -1,0 +1,87 @@
+/* When the Mountain Calls — original ASCII/CSS presentation, no external assets. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0b0f16; color: #d7e0ec;
+  font-family: "DejaVu Sans Mono", "Liberation Mono", Consolas, Menlo, monospace; }
+#app { max-width: 1280px; margin: 0 auto; padding: 10px 14px 6px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.title { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: #f2c14e; }
+.title span { font-size: 14px; color: #8fa6bd; letter-spacing: 1px; }
+#seedline { font-size: 14px; color: #9fd8c9; white-space: nowrap; }
+#seedline b { color: #fff; background: #1d3a4a; padding: 1px 7px; border-radius: 3px; }
+
+/* The nine-region pass strip: where you are, where the quest waits. */
+#pass-strip { display: flex; gap: 4px; margin: 8px 0; }
+.region-chip { flex: 1; text-align: center; font-size: 11.5px; line-height: 1.25;
+  padding: 4px 1px; border: 1px solid #2a3a4d; border-radius: 4px; color: #7e93a9;
+  background: #101826; }
+.region-chip .num { font-size: 15px; font-weight: 700; display: block; }
+.region-chip.visited { color: #c8d6e5; border-color: #3d5a73; }
+.region-chip.here { color: #0b0f16; background: #f2c14e; border-color: #f2c14e; font-weight: 700; }
+.region-chip.goal { box-shadow: inset 0 0 0 2px #c678dd; }
+.region-chip.changed { border-color: #b3543f; }
+
+main { display: flex; gap: 12px; align-items: flex-start; }
+#map-wrap { flex: 0 0 632px; width: 632px; }
+#region-banner { font-size: 16px; font-weight: 700; color: #fff; background: #16263a;
+  border: 1px solid #2a3a4d; border-bottom: none; border-radius: 6px 6px 0 0; padding: 5px 10px; }
+#region-banner .hazard { color: #ffb86b; font-weight: 400; font-size: 13.5px; }
+#map { margin: 0; padding: 8px 10px; background: #0e1622; border: 1px solid #2a3a4d;
+  border-radius: 0 0 6px 6px; font-size: 23px; line-height: 1.08; letter-spacing: 3px;
+  user-select: none; }
+#controls-bar { font-size: 12.5px; color: #8fa6bd; padding: 6px 2px 0; line-height: 1.5; }
+#controls-bar b { color: #d7e0ec; background: #1b2a3d; padding: 0 4px; border-radius: 3px; }
+
+/* Terrain and entity colours: the map must read at a glance. */
+.t-rock { color: #5b6b7d; } .t-peak { color: #93a7bd; } .t-pine { color: #3fae6a; }
+.t-boulder { color: #a08b6d; } .t-ground { color: #33465c; } .t-snow { color: #46586c; }
+.t-ice { color: #7fe3f0; } .t-water { color: #4f9be0; } .t-scree { color: #8a7a5c; }
+.t-chasm { color: #e05d44; } .t-mist { color: #c678dd; } .t-gate { color: #f2c14e; font-weight: 700; }
+.t-home { color: #7ee787; font-weight: 700; } .t-shrine { color: #ffdf8e; font-weight: 700; }
+.t-dark { color: #131c29; }
+.e-player { color: #0b0f16; background: #f2c14e; font-weight: 700; border-radius: 2px; }
+.e-enemy { color: #ff6b5e; font-weight: 700; }
+.e-enemy-weak { color: #ffb86b; font-weight: 700; }
+.e-npc { color: #7ee787; font-weight: 700; }
+.e-item { color: #9fd8c9; font-weight: 700; }
+.e-quest { color: #ffdf8e; background: #5a3a7a; font-weight: 700; }
+.intent { background: rgba(224, 60, 44, .42); border-radius: 2px; }
+.intent-soft { background: rgba(224, 150, 44, .30); border-radius: 2px; }
+
+#panel { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.box { background: #101826; border: 1px solid #2a3a4d; border-radius: 6px; padding: 7px 10px;
+  font-size: 13px; line-height: 1.38; }
+.box h3 { margin: 0 0 3px; font-size: 12px; letter-spacing: 2px; color: #8fa6bd; }
+#quest-box { border-color: #6b4d8f; }
+#quest-box .quest-name { font-size: 16px; font-weight: 700; color: #ffdf8e; }
+#quest-box .clue { color: #9fd8c9; font-style: italic; }
+#encounter-box { border-color: #b3543f; }
+#encounter-box.calm { border-color: #2a3a4d; }
+#encounter-box .intent-line { color: #ffb0a3; font-weight: 700; }
+#encounter-box .options { color: #d7e0ec; }
+#encounter-box .options b { color: #f2c14e; }
+.bar { display: inline-block; vertical-align: middle; width: 150px; height: 11px;
+  background: #1b2a3d; border-radius: 3px; overflow: hidden; margin: 0 6px; }
+.bar i { display: block; height: 100%; }
+.bar .hp { background: #e05d44; } .bar .st { background: #7ee787; }
+.pack-slot { display: inline-block; border: 1px solid #3d5a73; border-radius: 4px;
+  padding: 1px 6px; margin: 1px 2px 1px 0; background: #16263a; }
+.pack-slot.empty { color: #5b6b7d; border-style: dashed; background: none; }
+.swap { color: #ffb86b; font-weight: 700; }
+#log-box { color: #b9c9da; min-height: 86px; }
+#log-box .new { color: #fff; }
+#legend-box { color: #8fa6bd; font-size: 12.5px; }
+#legend-box b { color: #d7e0ec; }
+footer { font-size: 12px; color: #63798f; padding: 6px 2px 10px; }
+
+#overlay { position: fixed; inset: 0; background: rgba(5, 8, 13, .82);
+  display: flex; align-items: center; justify-content: center; z-index: 10; }
+#overlay[hidden] { display: none; }
+.overlay-card { max-width: 640px; width: 92%; background: #101826; border: 2px solid #f2c14e;
+  border-radius: 10px; padding: 26px 32px; font-size: 15px; line-height: 1.55; }
+.overlay-card h2 { margin: 0 0 8px; color: #f2c14e; letter-spacing: 2px; font-size: 26px; }
+.overlay-card .big { font-size: 17px; color: #fff; }
+.overlay-card table { border-collapse: collapse; margin: 10px 0; }
+.overlay-card td { padding: 2px 18px 2px 0; color: #b9c9da; }
+.overlay-card td:last-child { color: #fff; font-weight: 700; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; }
